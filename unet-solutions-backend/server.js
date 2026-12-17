@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 ﻿const express = require('express');
+=======
+const express = require('express');
+>>>>>>> 888d1856252c2bc95b3891baabce162ed75549f3
 const mongoose = require('mongoose');
 const bcrypt = require("bcryptjs");
 const cors = require('cors');
@@ -77,8 +81,11 @@ app.post("/login", async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 });
+<<<<<<< HEAD
 app.post('/api/assistant', require('../api/assistant'));
 
+=======
+>>>>>>> 888d1856252c2bc95b3891baabce162ed75549f3
 app.listen(5000, () => {
   console.log("Server running on http://localhost:5000");
 });
@@ -146,4 +153,8 @@ app.post('/generate-pc-image', async (req, res) => {
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
+<<<<<<< HEAD
 });
+=======
+});
+>>>>>>> 888d1856252c2bc95b3891baabce162ed75549f3

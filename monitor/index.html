@@ -352,7 +352,7 @@
                         var name = escapeHTML(item.name);
                         var image = escapeHTML(item.image);
                         var productURL = escapeHTML(item.url);
-                        var stockText = escapeHTML(item.stockLabel || (item.stock ? 'In Stock' : 'Out of Stock'));
+                        var stockText = item.stock ? 'In Stock' : 'Out of Stock';
                         var statusClass = item.stock ? 'In-stock' : 'Out-stock';
                         return '<article class="card" data-brand="' + escapeHTML(item.brand) + '" data-price="' + Number(item.price) + '" data-hz="' + Number(item.hz || 0) + '" data-panel="' + escapeHTML(item.panel || '') + '">' +
                             '<div class="product-image-container"><img src="' + image + '" alt="' + name + '" class="product-image" loading="lazy"></div>' +
@@ -533,9 +533,10 @@
             applyFilters();
         })();
     </script>
-    <script src="/dropdown-fix.js"></script>\n<script src="../navbar.js">    <script src="/theme-toggle.js"></script>
+    <script src="/dropdown-fix.js"></script>
+    <script src="/theme-toggle.js"></script>
     <script src="/filter-drawer.js"></script>
-  <script defer src="/ai-helper.js"></script>
+    <script defer src="/ai-helper.js"></script>
 </body>
 </html>
 
