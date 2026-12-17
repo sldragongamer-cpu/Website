@@ -1,0 +1,350 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Unet Computers | PC</title>
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/gamer-theme.css">
+    <style>
+        .product-page { display: none; }
+        .product-page.active { display: block; animation: fadeInUp 0.5s cubic-bezier(0.16,1,0.3,1); }
+        .card.expanded .product-description { max-height: 200px; opacity: 1; }
+        @media (max-width: 1000px) { .products-row { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; } }
+        @media (max-width: 860px) { .navbar { width: calc(100% - 32px); margin: 8px auto 4px; } .navbar-left, .navbar-right { gap: 8px; justify-content: center; flex-wrap: wrap; } .brand-mark { border-right: none; padding-right: 0; margin-right: 0; } .brand-name { font-size: 18px; } .products-row { width: calc(100% - 32px); } }
+        @media (max-width: 600px) { .products-row { grid-template-columns: 1fr; gap: 16px; } }
+        .filter-sidebar-toggle { display: none; position: fixed; top: 20px; left: 20px; z-index: 250; width: 44px; height: 44px; background: var(--bg-glass); border: 1px solid var(--border-glow); border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.3); backdrop-filter: blur(12px); cursor: pointer; align-items: center; justify-content: center; transition: all 0.25s ease; }
+        .filter-sidebar-toggle:hover { transform: scale(1.05); border-color: var(--neon-cyan); }
+        .filter-sidebar-toggle svg { width: 22px; height: 22px; color: var(--text-secondary); }
+        .filter-sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 190; backdrop-filter: blur(4px); }
+        @media (max-width: 1024px) { .filter-sidebar { transform: translateY(-50%) translateX(-100%); transition: transform 0.35s cubic-bezier(0.4,0,0.2,1); } .filter-sidebar.open { transform: translateY(-50%) translateX(0); } .filter-sidebar-toggle { display: flex; } .filter-sidebar-overlay.active { display: block; } }
+        .filter-sidebar h2 { font-size: 16px; font-weight: 800; color: var(--text-primary); margin: 0 0 18px; letter-spacing: 0.03em; display: flex; align-items: center; justify-content: space-between; }
+        .filter-section { margin-bottom: 18px; border-bottom: 1px solid rgba(0,240,255,0.1); padding-bottom: 14px; }
+        .filter-section:last-of-type { border-bottom: none; }
+        .filter-section h3 { font-size: 12px; font-weight: 700; color: var(--neon-cyan); margin: 0 0 8px; text-transform: uppercase; letter-spacing: 0.08em; }
+        .filter-option { display: flex; align-items: center; gap: 8px; padding: 5px 0; cursor: pointer; }
+        .filter-option input[type="checkbox"] { accent-color: var(--neon-cyan); width: 15px; height: 15px; cursor: pointer; flex-shrink: 0; }
+        .filter-option label { font-size: 13px; color: var(--text-secondary); cursor: pointer; font-weight: 500; }
+        .clear-filters-btn { padding: 5px 12px; border: 1px solid rgba(0,240,255,0.2); border-radius: 8px; background: transparent; color: var(--text-secondary); font-size: 11px; font-weight: 600; cursor: pointer; transition: all 0.25s ease; }
+        .clear-filters-btn:hover { border-color: var(--neon-magenta); color: var(--neon-magenta); }
+        .results-count { font-size: 11px; color: var(--text-dim); font-weight: 500; }
+        .no-results { text-align: center; padding: 80px 20px; color: var(--text-secondary); display: none; }
+        .no-results p { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+        .no-results span { font-size: 14px; font-weight: 400; }
+    </style>
+    <link rel="stylesheet" href="/product-cards-modern.css">
+    <link rel="stylesheet" href="/dropdown-fix.css">
+    <link rel="stylesheet" href="/futuristic-core.css">
+    <script defer src="/particles.js"></script>
+    <link rel="stylesheet" href="/christmas-theme.css">
+    <link rel="stylesheet" href="/filter-drawer.css">
+  <link rel="stylesheet" href="/ai-helper.css">
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="navbar">
+            <div class="navbar-left">
+                <a href="/index.html" class="brand-mark">
+                    <img src="/logo.png" alt="Logo">
+                    <span class="brand-name">Unet Computers</span>
+                </a>
+                <a href="/index.html" class="nav-link">Home</a>
+                <div class="dropdown">
+                    <button type="button" class="nav-link">Categories â–¼</button>
+                    <div class="dropdown-content">
+                        <a href="/laptops">Laptops</a>
+                        <a href="/pc">PC</a>
+                        <a href="/gaming">Gaming</a>
+                        <a href="/monitor">Monitor</a>
+                        <div class="dropdown">
+                            <a href="/peripherals">Peripherals</a>
+                            <div class="dropdown-content">
+                                <a href="/peripherals/webcam.html">Webcam</a>
+                                <a href="/peripherals/mousekb.html">Mouse & Keyboard</a>
+                                <a href="/peripherals/psu.html">Power Supply</a>
+                                <a href="/peripherals/casing.html">Casings</a>
+                                <a href="/peripherals/cooler.html">Coolers</a>
+                                <a href="/peripherals/processor.html">Processors</a>
+                                <a href="/peripherals/mobo.html">Motherboard</a>
+                                <a href="/peripherals/ram.html">Desktop RAM</a>
+                                <a href="/peripherals/vga.html">VGA Card</a>
+                                <a href="/peripherals/sound.html">Sound Card</a>
+                            </div>
+                        </div>
+                        <a href="/build-pc">Build PC</a>
+                    </div>
+                </div>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            <div class="navbar-right">
+                <span class="icon-btn">Search</span>
+                <a href="/login/index.html" class="icon-btn">Account</a>
+                <span class="icon-btn" id="cartToggle">Cart</span>
+            </div>
+        </div>
+
+        <div class="category-hero">
+                <div class="category-hero-content">
+                    <h1>Desktop PCs</h1>
+                    <p>Powerful pre-built desktop computers for work and play</p>
+                </div>
+            </div>
+
+        <button class="filter-sidebar-toggle" id="filterToggle" aria-label="Toggle filters">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c2.755 0 5.455.232 8.083.678.5.113.717.977.53 1.5l-2.18 6.538a3 3 0 0 1-1.353 1.852L12 21l-5.08-7.832a3 3 0 0 1-1.353-1.852L3.337 5.178c-.188-.523.03-1.387.53-1.5C6.545 3.232 9.245 3 12 3Z"/>
+            </svg>
+        </button>
+        <div class="filter-sidebar-overlay" id="filterOverlay"></div>
+        <aside class="filter-sidebar" id="filterSidebar">
+            <h2>Filters <span class="results-count" id="resultsCount"></span>
+                <button type="button" class="clear-filters-btn" id="clearFilters">Clear All</button>
+            </h2>
+            <div class="filter-section">
+                <h3>Brand</h3>
+                <div class="filter-option"><input type="checkbox" id="brand-amd" data-filter="brand" value="amd"><label for="brand-amd">AMD</label></div>
+                <div class="filter-option"><input type="checkbox" id="brand-intel" data-filter="brand" value="intel"><label for="brand-intel">Intel</label></div>
+                <div class="filter-option"><input type="checkbox" id="brand-lenovo" data-filter="brand" value="lenovo"><label for="brand-lenovo">Lenovo</label></div>
+            </div>
+            <div class="filter-section">
+                <h3>Price Range</h3>
+                <div class="filter-option"><input type="checkbox" id="price1" data-filter="price" data-min="0" data-max="100000"><label for="price1">Under Rs. 100,000</label></div>
+                <div class="filter-option"><input type="checkbox" id="price2" data-filter="price" data-min="100000" data-max="300000"><label for="price2">Rs. 100,000 - 300,000</label></div>
+                <div class="filter-option"><input type="checkbox" id="price3" data-filter="price" data-min="300000" data-max="500000"><label for="price3">Rs. 300,000 - 500,000</label></div>
+                <div class="filter-option"><input type="checkbox" id="price4" data-filter="price" data-min="500000" data-max="9999999"><label for="price4">Above Rs. 500,000</label></div>
+            </div>
+            <div class="filter-section">
+                <h3>Availability</h3>
+                <div class="filter-option"><input type="checkbox" id="stock-in" data-filter="stock" value="in"><label for="stock-in">In Stock</label></div>
+                <div class="filter-option"><input type="checkbox" id="stock-out" data-filter="stock" value="out"><label for="stock-out">Out of Stock</label></div>
+            </div>
+        </aside>
+        <div class="product-page active" id="page1">
+            <div class="products-row">
+                <div class="card" data-brand="amd" data-price="771000"><div class="product-image-container"><img src="../pc-images/pc2.png" alt="Ryzen 9600X" class="product-image"></div><div class="product-info">
+                    <h4 class="product-name">RYZEN 9600X HIGH-END BUILD</h4>
+                    <p class="product-description">Top-tier desktop build featuring the latest Ryzen 9600X processor for ultimate performance.</p>
+                    <p class="price">Rs. 771,000.00</p>
+                    <p class="In-stock">In Stock</p>
+                    <button class="cart-btn"><span>ðŸ›’</span><span>Add to Cart</span></button>
+                </div>
+                </div><div class="card" data-brand="lenovo" data-price="335000"><div class="product-image-container"><img src="../pc-images/pc1.png" alt="pc1" class="product-image"></div><div class="product-info">
+                    <h4 class="product-name">LENOVO LOQ AMD RYZEN 5 - 7235HS / 12GB RAM / 512GB NVME SSD / RTX4050 6GB | WIN11</h4>
+                    <p class="product-description">Compact desktop solution with Ryzen 5 and RTX 4050 for gaming and productivity.</p>
+                    <p class="price">Rs. 335,000.00</p>
+                    <p class="In-stock">In Stock</p>
+                    <button class="cart-btn"><span>ðŸ›’</span><span>Add to Cart</span></button>
+                </div>
+                </div><div class="card" data-brand="lenovo" data-price="335000"><div class="product-image-container"><img src="../pc-images/pc3.png" alt="Lenovo Ryzen 5" class="product-image"></div><div class="product-info">
+                    <h4 class="product-name">LENOVO LOQ AMD RYZEN 5 - 7235HS / 12GB RAM / 512GB NVME SSD / RTX4050 6GB | WIN11</h4>
+                    <p class="product-description">Reliable Ryzen 5 desktop with RTX 4050 graphics, ideal for everyday computing and gaming.</p>
+                    <p class="price">Rs. 335,000.00</p>
+                    <p class="In-stock">In Stock</p>
+                    <button class="cart-btn"><span>ðŸ›’</span><span>Add to Cart</span></button>
+                </div>
+                </div><div class="card" data-brand="lenovo" data-price="470000"><div class="product-image-container"><img src="../product-card-images/legion pro.png" alt="Legion PRO" class="product-image"></div><div class="product-info">
+                    <h4 class="product-name">Lenovo Legion Pro 5 16IRX9 | i7-14650HX | 16GB DDR5 | 1TB NVMe | RTX4060 | 16'' WQXGA | DOS</h4>
+                    <p class="product-description">High-performance desktop with i7-14650HX, RTX 4060, and premium build quality.</p>
+                    <p class="price">Rs. 470,000.00</p>
+                    <p class="In-stock">In Stock</p>
+                    <button class="cart-btn"><span>ðŸ›’</span><span>Add to Cart</span></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="pagination">
+            <button type="button" onclick="showPage('page1')">1</button>
+            <button type="button" onclick="showPage('page2')">2</button>
+        </div>
+        <div class="product-page" id="page2">
+            <div class="products-row">
+                </div><div class="card" data-brand="intel" data-price="124000"><div class="product-image-container"><img src="https://www.nanotek.lk/storage/products/2110/pEsLndKRzrQOAZ3tkp2sC7eiwR1ztlevMyzQcdPa.webp" alt="Intel Core Ultra 7" class="product-image"></div><div class="product-info">
+                    <h4 class="product-name">IntelÂ® Coreâ„¢ Ultra 7 processor 270K Plus (36M Cache, up to 5.50 GHz)</h4>
+                    <p class="product-description">Latest Intel Ultra 7 processor with AI capabilities and 36M cache for high-performance computing.</p>
+                    <p class="price">Rs. 124,000.00</p>
+                    <p class="In-stock">In Stock</p>
+                    <button class="cart-btn"><span>ðŸ›’</span><span>Add to Cart</span></button>
+                </div>
+                </div><div class="card" data-brand="amd" data-price="32500"><div class="product-image-container"><img src="https://www.nanotek.lk/storage/products/1933/DWgd0BFBL2FtUghfUgHlh5gNw6U682mHrNwN0Icd.webp" alt="AMD Ryzen 5 5500" class="product-image"></div><div class="product-info">
+                    <h4 class="product-name">AMD Ryzen 5 5500 (up to 4.2GHz 6-cores 12-threads) 16M Cache</h4>
+                    <p class="product-description">Budget-friendly 6-core processor with 16M cache, ideal for everyday computing and light gaming.</p>
+                    <p class="price">Rs. 32,500.00</p>
+                    <p class="In-stock">In Stock</p>
+                    <button class="cart-btn"><span>ðŸ›’</span><span>Add to Cart</span></button>
+                </div>
+                </div><div class="card" data-brand="amd" data-price="24500"><div class="product-image-container"><img src="https://www.nanotek.lk/storage/products/2016/DmzxmukVmjGKiKMmtPO0eaIT69nYyAwrha213pAD.webp" alt="AMD Ryzen 5 3400G" class="product-image"></div><div class="product-info">
+                    <h4 class="product-name">AMD Ryzenâ„¢ 5 3400G (Up To 4.2GHz Cores 4 - Threads 8) 4M Cache</h4>
+                    <p class="product-description">Entry-level APU with integrated graphics, perfect for budget builds without dedicated GPU.</p>
+                    <p class="price">Rs. 24,500.00</p>
+                    <p class="Out-stock">Out Of Stock</p>
+                    <button class="cart-btn"><span>ðŸ›’</span><span>Add to Cart</span></button>
+                </div>
+                </div><div class="card" data-brand="amd" data-price="62000"><div class="product-image-container"><img src="https://www.nanotek.lk/storage/products/62/XxAjExy1N6EHS78lsXbajkaYbVkARAly72js7THe.webp" alt="AMD Ryzen 7 5700X" class="product-image"></div><div class="product-info">
+                    <h4 class="product-name">AMD RYZEN 7 5700X (UP TO 4.6GHZ 8-CORES 16-THREADS) 36M CACHE</h4>
+                    <p class="product-description">8-core powerhouse with 36M cache, excellent for gaming and content creation.</p>
+                    <p class="price">Rs. 62,000.00</p>
+                    <p class="In-stock">In Stock</p>
+                    <button class="cart-btn"><span>ðŸ›’</span><span>Add to Cart</span></button>
+                </div>
+                </div><div class="card" data-brand="intel" data-price="52000"><div class="product-image-container"><img src="https://www.nanotek.lk/storage/products/65/b1Pk52jXOU3wCN0m6RN0O8uL05DXYU1B228EwPZy.webp" alt="Intel i5-12400F" class="product-image"></div><div class="product-info">
+                    <h4 class="product-name">INTEL CORE I5-12400F (18M CACHE, UP TO 4.40 GHZ)</h4>
+                    <p class="product-description">6-core Intel processor with 18M cache, great for mid-range gaming builds.</p>
+                    <p class="price">Rs. 52,000.00</p>
+                    <p class="In-stock">In Stock</p>
+                    <button class="cart-btn"><span>ðŸ›’</span><span>Add to Cart</span></button>
+                </div>
+                </div><div class="card" data-brand="intel" data-price="57500"><div class="product-image-container"><img src="https://www.nanotek.lk/storage/products/64/XA6rwUlEHBoyoAxHQLNrddDuc727CKUQDS00STAT.webp" alt="Intel i5-12400" class="product-image"></div><div class="product-info">
+                    <h4 class="product-name">INTEL CORE I5-12400 (18M CACHE, UP TO 4.40 GHZ)</h4>
+                    <p class="product-description">Non-F variant with integrated graphics, suitable for office work and light tasks.</p>
+                    <p class="price">Rs. 57,500.00</p>
+                    <p class="In-stock">In Stock</p>
+                    <button class="cart-btn"><span>ðŸ›’</span><span>Add to Cart</span></button>
+                </div>
+                </div><div class="card" data-brand="intel" data-price="53500"><div class="product-image-container"><img src="https://www.nanotek.lk/storage/products/69/lVM0vrbvqAdvUzJ7FBnsTlppJR7wZAMsUyGfKd8T.webp" alt="Intel i5-14400F" class="product-image"></div><div class="product-info">
+                    <h4 class="product-name">INTEL CORE I5 14400F (20M CACHE, UP TO 4.70 GHZ)</h4>
+                    <p class="product-description">14th gen Intel processor with 20M cache and improved single-core performance.</p>
+                    <p class="price">Rs. 53,500.00</p>
+                    <p class="In-stock">In Stock</p>
+                    <button class="cart-btn"><span>ðŸ›’</span><span>Add to Cart</span></button>
+                </div>
+                </div><div class="card" data-brand="intel" data-price="75000"><div class="product-image-container"><img src="https://www.nanotek.lk/storage/products/70/ob8AQfjGAAupmVqHkJ9Fq86jz7kjUr4jtMAi10o.webp" alt="Intel i5-14400" class="product-image"></div><div class="product-info">
+                    <h4 class="product-name">INTEL CORE I5 14400 (20M CACHE, UP TO 4.70 GHZ)</h4>
+                    <p class="product-description">14th gen with integrated graphics, perfect for productivity and multitasking.</p>
+                    <p class="price">Rs. 75,000.00</p>
+                    <p class="In-stock">In Stock</p>
+                    <button class="cart-btn"><span>ðŸ›’</span><span>Add to Cart</span></button>
+                </div>
+                </div><div class="card" data-brand="intel" data-price="99500"><div class="product-image-container"><img src="https://www.nanotek.lk/storage/products/75/mXkfdDeiKM2PAkyX7ZmhBZhZXzgX1ZJIUTtjyBR9.webp" alt="Intel i7-14700F" class="product-image"></div><div class="product-info">
+                    <h4 class="product-name">INTEL CORE I7 14700F (33M CACHE, UP TO 5.40 GHZ)</h4>
+                    <p class="product-description">High-performance 14th gen processor with 33M cache for demanding workloads.</p>
+                    <p class="price">Rs. 99,500.00</p>
+                    <p class="In-stock">In Stock</p>
+                    <button class="cart-btn"><span>ðŸ›’</span><span>Add to Cart</span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+        <div class="no-results" id="noResults">
+            <p>No products found</p>
+            <span>Try adjusting your filters or clear all to see all products.</span>
+        </div>
+    
+    <script src="/clear-forms.js"></script>
+    <script src="/cart.js"></script>
+    <script>
+        document.getElementById('filterToggle')?.addEventListener('click', function() {
+            document.getElementById('filterSidebar')?.classList.toggle('open');
+            document.getElementById('filterOverlay')?.classList.toggle('active');
+        });
+        document.getElementById('filterOverlay')?.addEventListener('click', function() {
+            document.getElementById('filterSidebar')?.classList.remove('open');
+            document.getElementById('filterOverlay')?.classList.remove('active');
+        });
+    </script>
+    <script>
+        (function() {
+            var cards = document.querySelectorAll('.card');
+            var checkboxes = document.querySelectorAll('.filter-sidebar input[type="checkbox"]');
+            var clearBtn = document.getElementById('clearFilters');
+            var resultsCount = document.getElementById('resultsCount');
+            var noResults = document.getElementById('noResults');
+            var pagination = document.querySelector('.pagination');
+            var filtersActive = false;
+
+            function showPage(pageId) {
+                if (filtersActive) return;
+                var pages = document.querySelectorAll('.product-page');
+                for (var i = 0; i < pages.length; i++) { pages[i].classList.remove('active'); }
+                document.getElementById(pageId).classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+            window.showPage = showPage;
+
+            function applyFilters() {
+                var activeBrands = [];
+                var priceRanges = [];
+                var activeStock = [];
+
+                var brandCbs = document.querySelectorAll('[data-filter="brand"]:checked');
+                for (var i = 0; i < brandCbs.length; i++) { activeBrands.push(brandCbs[i].value); }
+
+                var priceCbs = document.querySelectorAll('[data-filter="price"]:checked');
+                for (var i = 0; i < priceCbs.length; i++) {
+                    priceRanges.push({ min: parseInt(priceCbs[i].dataset.min), max: parseInt(priceCbs[i].dataset.max) });
+                }
+
+                var stockCbs = document.querySelectorAll('[data-filter="stock"]:checked');
+                for (var i = 0; i < stockCbs.length; i++) { activeStock.push(stockCbs[i].value); }
+
+                filtersActive = activeBrands.length > 0 || priceRanges.length > 0 || activeStock.length > 0;
+
+                var visibleCount = 0;
+                for (var j = 0; j < cards.length; j++) {
+                    var card = cards[j];
+                    var brand = card.getAttribute('data-brand');
+                    var price = parseInt(card.getAttribute('data-price'));
+                    var inStock = card.querySelector('.In-stock') !== null;
+                    var show = true;
+
+                    if (activeBrands.length > 0) show = show && activeBrands.indexOf(brand) !== -1;
+                    if (priceRanges.length > 0) {
+                        var priceMatch = false;
+                        for (var k = 0; k < priceRanges.length; k++) {
+                            if (price >= priceRanges[k].min && price < priceRanges[k].max) { priceMatch = true; break; }
+                        }
+                        show = show && priceMatch;
+                    }
+                    if (activeStock.length > 0) {
+                        var stockMatch = (inStock && activeStock.indexOf('in') !== -1) || (!inStock && activeStock.indexOf('out') !== -1);
+                        show = show && stockMatch;
+                    }
+                    card.style.display = show ? '' : 'none';
+                    if (show) visibleCount++;
+                }
+
+                if (resultsCount) resultsCount.textContent = visibleCount + ' product' + (visibleCount !== 1 ? 's' : '');
+                if (noResults) noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+
+                if (filtersActive) {
+                    var pages = document.querySelectorAll('.product-page');
+                    for (var i = 0; i < pages.length; i++) { pages[i].classList.add('active'); }
+                    if (pagination) pagination.style.display = 'none';
+                } else {
+                    var pages = document.querySelectorAll('.product-page');
+                    for (var i = 0; i < pages.length; i++) { pages[i].classList.remove('active'); }
+                    document.getElementById('page1').classList.add('active');
+                    if (pagination) pagination.style.display = '';
+                }
+            }
+
+            for (var i = 0; i < checkboxes.length; i++) {
+                checkboxes[i].addEventListener('change', applyFilters);
+                checkboxes[i].addEventListener('input', applyFilters);
+            }
+
+            clearBtn && clearBtn.addEventListener('click', function() {
+                for (var i = 0; i < checkboxes.length; i++) { checkboxes[i].checked = false; }
+                applyFilters();
+            });
+
+            if (resultsCount) resultsCount.textContent = cards.length + ' products';
+            applyFilters();
+        })();
+    </script>
+    <script src="/dropdown-fix.js"></script><script src="../navbar.js"></script>
+    <script src="/theme-toggle.js"></script>
+    <script src="/filter-drawer.js"></script>
+  <script defer src="/ai-helper.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+

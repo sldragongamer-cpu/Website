@@ -1,0 +1,87 @@
+﻿/* Shared left-edge hover drawer for category filter sidebars. */
+body:has(.filter-sidebar) {
+  box-sizing: border-box;
+  padding-left: 280px;
+}
+
+.filter-sidebar {
+  position: fixed !important;
+  top: 50% !important;
+  left: 0 !important;
+  right: auto !important;
+  z-index: 500 !important;
+  width: 250px !important;
+  height: fit-content !important;
+  max-height: 80vh !important;
+  margin: 0 !important;
+  overflow: auto !important;
+  border-radius: 0 16px 16px 0 !important;
+  transform: translate(calc(-100% + 34px), -50%) !important;
+  transition: transform .24s ease !important;
+}
+
+.filter-sidebar:hover,
+.filter-sidebar.is-open {
+  transform: translate(0, -50%) !important;
+}
+
+.filter-sidebar::after {
+  content: 'Filters';
+  position: absolute;
+  top: 24px;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 84px;
+  border: 1px solid var(--border-active);
+  border-right: 0;
+  border-radius: 10px 0 0 10px;
+  background: var(--bg-glass);
+  color: var(--text-primary);
+  font-weight: 700;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.filter-sidebar:hover::after,
+.filter-sidebar.is-open::after { display: none; }
+.filter-sidebar-toggle,
+.filter-sidebar-overlay { display: none !important; }
+
+@media (max-width: 1024px) {
+  body:has(.filter-sidebar) { padding-left: 0; }
+  .filter-sidebar {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    width: 100% !important;
+    max-height: 42px !important;
+    margin: 0 0 18px !important;
+    padding: 11px 14px !important;
+    overflow: hidden !important;
+    border-radius: 12px !important;
+    transform: none !important;
+    transition: max-height .24s ease !important;
+  }
+  .filter-sidebar:hover,
+  .filter-sidebar.is-open { max-height: 80vh !important; overflow: auto !important; }
+  .filter-sidebar::after {
+    top: 0;
+    left: 0;
+    right: auto;
+    width: 100%;
+    height: 42px;
+    border: 0;
+    border-radius: 12px;
+    writing-mode: horizontal-tb;
+    transform: none;
+    justify-content: flex-start;
+    padding-left: 14px;
+    box-sizing: border-box;
+  }
+}

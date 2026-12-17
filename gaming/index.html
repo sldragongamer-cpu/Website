@@ -1,0 +1,227 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gaming | Unet Computers</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/gamer-theme.css">
+  <link rel="stylesheet" href="/product-cards-modern.css">
+  <link rel="stylesheet" href="/dropdown-fix.css">
+  <link rel="stylesheet" href="/futuristic-core.css">
+  <link rel="stylesheet" href="/christmas-theme.css">
+  <style>
+    .category-hero,.shop-layout { width:min(1600px,calc(100% - 48px)); margin-left:auto; margin-right:auto; }
+    .category-hero { margin-top:110px; margin-bottom:28px; padding:44px 24px; text-align:center; border:1px solid var(--border-glow); border-radius:20px; background:var(--bg-glass); }
+    .category-hero h1 { margin:0 0 8px; font-size:clamp(30px,5vw,50px); color:var(--text-primary); }
+    .category-hero p,.results-heading { color:var(--text-secondary); }
+    .shop-layout { display:grid; grid-template-columns:250px minmax(0,1fr); gap:24px; align-items:start; margin-bottom:60px; }
+    .filter-sidebar { position:sticky; top:96px; padding:20px; border:1px solid var(--border-glow); border-radius:16px; background:var(--bg-glass); backdrop-filter:blur(18px); }
+    .filter-sidebar h2 { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 0 16px; color:var(--text-primary); font-size:17px; }
+    .results-count { color:var(--text-secondary); font-size:12px; font-weight:500; }
+    .filter-section { padding:13px 0; border-top:1px solid var(--border-glow); }
+    .filter-section h3 { margin:0 0 8px; color:var(--neon-cyan); font-size:12px; text-transform:uppercase; letter-spacing:.08em; }
+    .filter-option { display:flex; align-items:center; gap:8px; padding:5px 0; color:var(--text-secondary); font-size:13px; cursor:pointer; }
+    .filter-option input { accent-color:var(--neon-cyan); }
+    .clear-filters-btn,.pagination button,.filter-sidebar-toggle { border:1px solid var(--border-glow); border-radius:9px; padding:8px 11px; background:var(--bg-glass); color:var(--text-primary); cursor:pointer; }
+    .products-row { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:18px; }
+    .product-page { display:none; }
+    .product-page.active { display:block; }
+    .pagination { display:flex; justify-content:center; gap:10px; margin:26px 0; }
+    .pagination button[aria-current="page"] { border-color:var(--neon-cyan); color:var(--neon-cyan); }
+    .pagination[hidden],.card[hidden] { display:none !important; }
+    .no-results { display:none; padding:40px 18px; text-align:center; color:var(--text-secondary); }
+    .filter-sidebar-toggle,.filter-sidebar-overlay { display:none; }
+    @media(max-width:900px) {
+      .shop-layout { display:block; }
+      .filter-sidebar { position:fixed; z-index:300; top:50%; right:0; width:min(320px,88vw); max-height:82vh; overflow:auto; transform:translate(100%,-50%); transition:transform .25s ease; border-radius:16px 0 0 16px; }
+      .filter-sidebar.open { transform:translate(0,-50%); }
+      .filter-sidebar-toggle { display:block; position:fixed; z-index:310; top:88px; right:16px; }
+      .filter-sidebar-overlay { position:fixed; inset:0; z-index:290; background:rgba(0,0,0,.55); }
+      .filter-sidebar-overlay.active { display:block; }
+    }
+    @media(max-width:600px) { .category-hero,.shop-layout { width:calc(100% - 28px); } .category-hero { margin-top:100px; } .products-row { grid-template-columns:repeat(auto-fill,minmax(155px,1fr)); gap:12px; } }
+    .filter-sidebar-toggle { display:none !important; }
+    .shop-layout { display:block; width:min(1600px,calc(100% - 48px)); margin:0 auto 60px; padding-left:280px; box-sizing:border-box; }
+    .shop-layout > #filterSidebar { position:fixed !important; top:50% !important; left:0 !important; right:auto !important; z-index:400; width:250px; max-height:80vh; overflow:auto; margin:0; transform:translate(calc(-100% + 34px),-50%) !important; transition:transform .24s ease; }
+    .shop-layout > #filterSidebar:hover { transform:translate(0,-50%) !important; }
+    #filterSidebar::after { content:'Filters'; position:absolute; top:24px; right:0; z-index:2; display:flex; align-items:center; justify-content:center; width:34px; height:84px; border:1px solid var(--border-active); border-left:0; border-radius:0 10px 10px 0; background:var(--bg-glass); color:var(--text-primary); font-weight:700; writing-mode:vertical-rl; pointer-events:auto; cursor:pointer; }
+    #filterSidebar:hover::after { display:none; }
+    .navbar.is-compact { min-height:54px; padding:0 20px; border-radius:13px; }
+    .navbar.is-compact .brand-mark img { height:32px; }
+    .navbar.is-compact .brand-name { font-size:16px; }
+    .navbar.is-compact .nav-link,.navbar.is-compact .icon-btn { padding-top:7px; padding-bottom:7px; font-size:12px; }
+    @media(max-width:900px) {
+      .shop-layout { width:calc(100% - 28px); margin:0 auto 60px; padding-left:0; }
+      .shop-layout > #filterSidebar { position:relative !important; top:auto !important; left:auto !important; width:100%; max-height:42px; margin:0 0 18px; padding:11px 14px; overflow:hidden; transform:none !important; }
+      .shop-layout > #filterSidebar:hover { max-height:80vh; overflow:auto; }
+      #filterSidebar::after { top:0; left:0; right:auto; width:100%; height:42px; border:0; border-radius:12px; background:var(--bg-glass); writing-mode:horizontal-tb; justify-content:flex-start; padding-left:14px; box-sizing:border-box; }
+      .navbar { flex-direction:row !important; gap:6px; margin:8px auto 0; width:calc(100% - 28px); min-height:60px; padding:0 16px; }
+      .navbar-left,.navbar-right { flex-direction:row; align-items:center; gap:6px; }
+      .brand-mark { gap:8px; padding-right:8px; margin-right:0; }
+      .brand-name { font-size:15px; }
+      .navbar.is-compact { min-height:48px; padding:0 12px; }
+      .navbar.is-compact .brand-mark img { height:28px; }
+      .navbar.is-compact .brand-name { font-size:13px; }
+    }
+    @media(max-width:700px) {
+      .navbar .nav-link,.navbar .dropdown { display:none; }
+      .brand-mark img { height:32px; }
+      .navbar.is-compact .brand-mark img { height:26px; }
+    }
+  </style>
+  <link rel="stylesheet" href="/ai-helper.css">
+</head>
+<body>
+  <div class="page-wrapper">
+    <nav class="navbar" aria-label="Main navigation">
+      <div class="navbar-left">
+        <a href="/index.html" class="brand-mark"><img src="/logo.png" alt=""><span class="brand-name">Unet Computers</span></a>
+        <a href="/index.html" class="nav-link">Home</a>
+        <div class="dropdown"><button type="button">Categories</button><div class="dropdown-content"><a href="/laptops">Laptops</a><a href="/pc">PC</a><a href="/gaming">Gaming</a><a href="/monitor">Monitor</a><a href="/peripherals">Peripherals</a><a href="/build-pc">Build PC</a></div></div>
+        <a href="/#contact" class="nav-link">Contact</a>
+      </div>
+      <div class="navbar-right"><a href="/login/index.html" class="icon-btn">Account</a><button type="button" class="icon-btn" id="cartToggle">Cart</button></div>
+    </nav>
+    <header class="category-hero"><h1>Gaming Consoles</h1><p>Next-gen gaming consoles and accessories</p></header>
+
+
+    <main class="shop-layout">
+      <aside class="filter-sidebar" id="filterSidebar" aria-label="Product filters">
+        <h2>Filters <span class="results-count" id="resultsCount" aria-live="polite"></span><button type="button" class="clear-filters-btn" id="clearFilters">Clear all</button></h2>
+        <section class="filter-section"><h3>Brand</h3>
+          <label class="filter-option"><input type="checkbox" data-filter="brand" value="sony"> Sony</label>
+          <label class="filter-option"><input type="checkbox" data-filter="brand" value="microsoft"> Microsoft</label>
+          <label class="filter-option"><input type="checkbox" data-filter="brand" value="nintendo"> Nintendo</label>
+        </section>
+        <section class="filter-section"><h3>Price</h3>
+          <label class="filter-option"><input type="checkbox" data-filter="price" data-min="0" data-max="50000"> Under Rs. 50,000</label>
+          <label class="filter-option"><input type="checkbox" data-filter="price" data-min="50000" data-max="100000"> Rs. 50,000â€“100,000</label>
+          <label class="filter-option"><input type="checkbox" data-filter="price" data-min="100000" data-max="150000"> Rs. 100,000â€“150,000</label>
+          <label class="filter-option"><input type="checkbox" data-filter="price" data-min="150000" data-max="9999999"> Above Rs. 150,000</label>
+        </section>
+        <section class="filter-section"><h3>Availability</h3>
+          <label class="filter-option"><input type="checkbox" data-filter="stock" value="in"> In stock</label>
+          <label class="filter-option"><input type="checkbox" data-filter="stock" value="out"> Out of stock</label>
+        </section>
+      </aside>
+      <section class="product-listing" aria-label="Gaming products">
+
+        <p class="results-heading">Gaming consoles and accessories</p>
+        <div class="product-page active" id="page1"><div class="products-row" id="productsPage1"></div></div>
+        <div class="product-page" id="page2"><div class="products-row" id="productsPage2"></div></div>
+        <nav class="pagination" aria-label="Product pages"><button type="button" data-page="page1" aria-current="page">1</button><button type="button" data-page="page2">2</button></nav>
+        <div class="no-results" id="noResults" role="status" aria-live="polite"><p>No products found</p><span>Change your filters or clear them to see all products.</span></div>
+      </section>
+    </main>
+  </div>
+  <script>
+    (function () {
+      var products = [
+        ['sony','145000','PlayStation 5 (PS5) Disc Edition','Next-gen gaming with fast SSD and 4K visuals.','ps5 disc edition.jpg',1],
+        ['sony','115000','PlayStation 5 Digital Edition','All-digital PS5 with fast SSD and 4K gaming.','ps5 digital.jpg',1],
+        ['microsoft','135000','Xbox Series X','Powerful Xbox console with 4K gaming performance.','xbox x.jpg',1],
+        ['microsoft','85000','Xbox Series S','Compact next-gen performance in a digital-only console.','xbox s.jpg',1],
+        ['nintendo','95000','Nintendo Switch OLED Model','7-inch OLED screen, enhanced audio, and 64GB storage.','oled switch.jpg',1],
+        ['nintendo','65000','Nintendo Switch Lite','Lightweight handheld system for portable play.','oled lite.jpg',1],
+        ['sony','165000','PlayStation 5 Slim Disc Edition','Slimmer PS5 with detachable disc drive.','PS5 Slim.jpg',0],
+        ['microsoft','155000','Xbox Series X 1TB Galaxy Black','Special edition Xbox Series X with 1TB storage.','xbox galaxy.jpg',1],
+        ['nintendo','110000','Nintendo Switch Mario Red Edition','Special edition with themed dock and Joy-Con controllers.','https://assets.nintendo.com/image/upload/ar_16%3A9%2Cb_auto%3Aborder%2Cc_lpad/b_white/f_auto/q_auto/dpr_2.0/ncom/My%20Nintendo%20Store/EN-US/Hardware/nintendo-switch-oled-model-mario-red-edition-112872/112872-nintendo-switch-oled-model-mario-red-edition-package-1200x675',1],
+        ['sony','195000','PlayStation 5 Pro 2TB','Enhanced performance and ray tracing with 2TB storage.','https://www.playstation.com/_next/image/?q=70&url=https%3A%2F%2Fgmedia.playstation.com%2Fis%2Fimage%2FSIEPDC%2FPlayStation5-ProConsole-05-16x9-01-28feb26%24en%3F%24native--t%24&w=3840',1],
+        ['sony','245000','PlayStation 5 Slim Disc Edition 1TB','Slim PS5 with disc drive and 1TB storage.','ps5 slim.jpg',1],
+        ['sony','28500','PlayStation 5 DualSense Wireless Controller','Wireless controller with haptic feedback and adaptive triggers.','PS5 DualSense Controller.jpg',1],
+        ['sony','14500','PS5 Cooling Station and Controller Charger','Cooling stand with a controller charging dock.','PS5 Cooling Station.jpg',1],
+        ['microsoft','25000','Xbox Wireless Controller','Wireless controller with textured grip and Bluetooth.','https://cms-assets.xboxservices.com/assets/c7/ec/c7eca6be-16a2-4d7b-8bd6-00c02af1f1b5.jpg?n=171693618_Feature-0_1040x700.jpg',1],
+        ['nintendo','105000','Nintendo Switch OLED Model Neon','Neon edition with OLED screen and enhanced audio.','https://assets.nintendo.com/image/upload/ar_16%3A9%2Cb_auto%3Aborder%2Cc_lpad/b_white/f_auto/q_auto/dpr_2.0/ncom/en_US/products/hardware/nintendo-switch-oled-model-neon-blue-neon-red/115464-switch-oled-red-blue-box-art-1200x675',0],
+        ['sony','265000','PlayStation 5 Pro 2TB CFI 7021','High-end PS5 Pro with enhanced ray tracing.','https://www.playstation.com/_next/image/?q=70&url=https%3A%2F%2Fgmedia.playstation.com%2Fis%2Fimage%2FSIEPDC%2FPlayStation5-ProConsole-05-16x9-01-28feb26%24en%3F%24native--t%24&w=3840',0],
+        ['sony','180000','PlayStation 5 Slim Disc Edition CFI-2016','Compact PS5 Slim with detachable disc drive.','https://gmedia.playstation.com/is/image/SIEPDC/ps5-slim-edition-left-image-block-01-en-24jun24?$100px--t$',0],
+        ['sony','65500','PlayStation 5 DualSense Edge Controller','Pro controller with customizable controls.','https://gmedia.playstation.com/is/image/SIEPDC/DualSense-Edge-image-block-05-en-03oct22?$100px$',0],
+        ['microsoft','38500','Xbox Wireless Headset','Wireless headset with spatial sound.','https://cms-assets.xboxservices.com/assets/09/04/090478a4-5a5d-4a0e-9140-5b5184f46ffe.jpg?n=465582_Image-Hero-768_1920x831.jpg',0]
+      ];
+      function makeCard(item) {
+        var stock = item[5] ? '<p class="In-stock">In stock</p>' : '<p class="Out-stock">Out of stock</p>';
+        var disabled = item[5] ? '' : ' disabled';
+        var imageSrc = /^https?:\/\//i.test(item[4]) ? item[4] : '/product-card-images/' + item[4];
+        return '<article class="card" data-brand="' + item[0] + '" data-price="' + item[1] + '"><div class="product-image-container"><img class="product-image" src="' + imageSrc + '" alt="' + item[2] + '" loading="lazy"></div><div class="product-info"><h2 class="product-name">' + item[2] + '</h2><p class="product-description">' + item[3] + '</p><p class="price">Rs. ' + Number(item[1]).toLocaleString('en-LK') + '.00</p>' + stock + '<button type="button" class="cart-btn"' + disabled + '>Add to cart</button></div></article>';
+      }
+      document.getElementById('productsPage1').innerHTML = products.slice(0, 10).map(makeCard).join('');
+      document.getElementById('productsPage2').innerHTML = products.slice(10).map(makeCard).join('');
+
+      var pages = Array.from(document.querySelectorAll('.product-page'));
+      var cards = Array.from(document.querySelectorAll('.product-page .card'));
+      var checkboxes = Array.from(document.querySelectorAll('#filterSidebar input[type="checkbox"]'));
+      var pagination = document.querySelector('.pagination');
+      var pageButtons = Array.from(document.querySelectorAll('.pagination button[data-page]'));
+      var resultsCount = document.getElementById('resultsCount');
+      var noResults = document.getElementById('noResults');
+      var currentPage = 'page1';
+      var filtersActive = false;
+
+      function showPage(pageId) {
+        if (filtersActive || !pages.some(function (page) { return page.id === pageId; })) return;
+        currentPage = pageId;
+        pages.forEach(function (page) { page.classList.toggle('active', page.id === pageId); });
+        pageButtons.forEach(function (button) {
+          if (button.dataset.page === pageId) button.setAttribute('aria-current', 'page');
+          else button.removeAttribute('aria-current');
+        });
+      }
+      window.showPage = showPage;
+
+      function applyFilters() {
+        var brands = checkboxes.filter(function (input) { return input.checked && input.dataset.filter === 'brand'; }).map(function (input) { return input.value; });
+        var ranges = checkboxes.filter(function (input) { return input.checked && input.dataset.filter === 'price'; }).map(function (input) { return { min: Number(input.dataset.min), max: Number(input.dataset.max) }; });
+        var stocks = checkboxes.filter(function (input) { return input.checked && input.dataset.filter === 'stock'; }).map(function (input) { return input.value; });
+        filtersActive = brands.length > 0 || ranges.length > 0 || stocks.length > 0;
+        var visible = 0;
+        cards.forEach(function (card) {
+          var price = Number(card.dataset.price);
+          var brandMatch = !brands.length || brands.indexOf(card.dataset.brand) !== -1;
+          var priceMatch = !ranges.length || ranges.some(function (range) { return price >= range.min && (price < range.max || (range.max >= 9999999 && price <= range.max)); });
+          var inStock = !!card.querySelector('.In-stock');
+          var stockMatch = !stocks.length || (inStock && stocks.indexOf('in') !== -1) || (!inStock && stocks.indexOf('out') !== -1);
+          var matches = brandMatch && priceMatch && stockMatch;
+          card.hidden = !matches;
+          if (matches) visible++;
+        });
+        if (filtersActive) {
+          pages.forEach(function (page) { page.classList.add('active'); });
+          pagination.hidden = true;
+        } else {
+          pages.forEach(function (page) { page.classList.toggle('active', page.id === currentPage); });
+          pagination.hidden = false;
+        }
+        resultsCount.textContent = visible + ' product' + (visible === 1 ? '' : 's');
+        noResults.style.display = filtersActive && visible === 0 ? 'block' : 'none';
+      }
+
+      pageButtons.forEach(function (button) { button.addEventListener('click', function () { showPage(button.dataset.page); }); });
+      checkboxes.forEach(function (input) { input.addEventListener('change', applyFilters); });
+      document.getElementById('clearFilters').addEventListener('click', function () {
+        checkboxes.forEach(function (input) { input.checked = false; });
+        currentPage = 'page1';
+        showPage(currentPage);
+        applyFilters();
+      });
+
+      var navbar = document.querySelector('.navbar');
+      function updateNavbarSize() { navbar.classList.toggle('is-compact', window.scrollY > 50); }
+      window.addEventListener('scroll', updateNavbarSize, { passive: true });
+      updateNavbarSize();
+      applyFilters();
+    })();
+  </script>
+  <script src="/clear-forms.js"></script>
+  <script src="/cart.js"></script>
+  <script src="/dropdown-fix.js"></script>
+  <script src="/navbar.js"></script>
+  <script src="/theme-toggle.js"></script>
+  <script defer src="/ai-helper.js"></script>
+</body>
+</html>
+
+
+

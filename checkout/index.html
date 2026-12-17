@@ -1,0 +1,257 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Checkout - Unet Computers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/gamer-theme.css">
+    <link rel="stylesheet" href="/futuristic-core.css">
+    <script defer src="/particles.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg-primary); min-height: 100vh; padding: 24px; }
+        .page-wrapper { position: relative; z-index: 1; padding-top: 100px; }
+        .container { max-width: 960px; margin: 0 auto; background: var(--bg-card); border: 1px solid var(--border-glow); border-radius: 24px; overflow: hidden; box-shadow: 0 0 40px rgba(0, 240, 255, 0.1); backdrop-filter: blur(20px); animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .checkout-header { padding: 32px 40px 24px; border-bottom: 1px solid rgba(0, 240, 255, 0.1); }
+        .checkout-header h1 { font-size: 28px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; background: linear-gradient(90deg, var(--neon-cyan), var(--neon-magenta)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 4px; }
+        .checkout-header p { color: var(--text-secondary); font-size: 14px; }
+        .checkout-body { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+        @media (max-width: 768px) { .checkout-body { grid-template-columns: 1fr; } }
+        .checkout-form { padding: 32px 40px; }
+        .checkout-form h2 { font-size: 16px; font-weight: 700; color: var(--text-primary); margin-bottom: 20px; text-transform: uppercase; letter-spacing: 0.05em; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.05em; }
+        .form-group input, .form-group select { width: 100%; padding: 14px 16px; background: rgba(0, 240, 255, 0.03); border: 1px solid rgba(0, 240, 255, 0.15); border-radius: 12px; color: var(--text-primary); font-size: 15px; font-weight: 500; transition: all 0.25s ease; outline: none; font-family: inherit; }
+        .form-group input:focus, .form-group select:focus { border-color: var(--neon-cyan); box-shadow: 0 0 20px rgba(0, 240, 255, 0.15); }
+        .form-group input::placeholder { color: var(--text-dim); }
+        .form-group select option { background: var(--bg-secondary); color: var(--text-primary); }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .checkout-sidebar { padding: 32px 40px; background: rgba(0, 240, 255, 0.02); border-left: 1px solid rgba(0, 240, 255, 0.1); }
+        @media (max-width: 768px) { .checkout-sidebar { border-left: none; border-top: 1px solid rgba(0, 240, 255, 0.1); } }
+        .checkout-sidebar h2 { font-size: 16px; font-weight: 700; color: var(--text-primary); margin-bottom: 20px; text-transform: uppercase; letter-spacing: 0.05em; }
+        .order-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(0, 240, 255, 0.06); }
+        .order-item:last-child { border-bottom: none; }
+        .order-item .name { color: var(--text-primary); font-size: 14px; font-weight: 500; }
+        .order-item .price { color: var(--neon-cyan); font-size: 15px; font-weight: 700; }
+        .order-total { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; margin-top: 8px; border-top: 2px solid rgba(0, 240, 255, 0.15); }
+        .order-total .label { color: var(--text-secondary); font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+        .order-total .amount { font-size: 28px; font-weight: 900; background: linear-gradient(90deg, var(--neon-cyan), var(--neon-magenta)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .place-order-btn { width: 100%; padding: 16px; margin-top: 24px; background: linear-gradient(135deg, var(--neon-cyan), var(--neon-blue)); color: #0a0a1a; border: none; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; text-transform: uppercase; letter-spacing: 0.04em; box-shadow: 0 0 20px rgba(0, 240, 255, 0.3); transition: all 0.25s ease; font-family: inherit; }
+        .place-order-btn:hover { transform: translateY(-2px); box-shadow: 0 0 30px rgba(0, 240, 255, 0.5); }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: var(--text-secondary); text-decoration: none; font-size: 14px; font-weight: 600; margin-bottom: 24px; transition: color 0.25s ease; }
+        .back-link:hover { color: var(--neon-cyan); }
+        .payment-methods { display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+        .payment-method { flex: 1; min-width: 100px; padding: 14px; text-align: center; background: rgba(0, 240, 255, 0.03); border: 1px solid rgba(0, 240, 255, 0.15); border-radius: 12px; color: var(--text-secondary); font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.25s ease; text-transform: uppercase; letter-spacing: 0.03em; }
+        .payment-method:hover, .payment-method.active { border-color: var(--neon-cyan); color: var(--neon-cyan); background: rgba(0, 240, 255, 0.06); box-shadow: 0 0 15px rgba(0, 240, 255, 0.15); }
+        .empty-cart { text-align: center; padding: 60px 20px; color: var(--text-secondary); }
+        .empty-cart p { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+        .empty-cart span { font-size: 14px; }
+        .empty-cart a { color: var(--neon-cyan); text-decoration: none; font-weight: 600; }
+    </style>
+    <link rel="stylesheet" href="/christmas-theme.css">
+  <link rel="stylesheet" href="/ai-helper.css">
+</head>
+<body>
+    <div class="page-wrapper checkout-page">
+        <div class="navbar">
+            <div class="navbar-left">
+                <a href="/index.html" class="brand-mark">
+                    <img src="/logo.png" alt="Logo">
+                    <span class="brand-name">Unet Computers</span>
+                </a>
+                <a href="/index.html" class="nav-link">Home</a>
+                <div class="dropdown">
+                    <button type="button" class="nav-link">Categories â–¼</button>
+                    <div class="dropdown-content">
+                        <a href="/laptops">Laptops</a>
+                        <a href="/pc">PC</a>
+                        <a href="/gaming">Gaming</a>
+                        <a href="/monitor">Monitor</a>
+                        <div class="dropdown">
+                            <a href="/peripherals">Peripherals</a>
+                            <div class="dropdown-content">
+                                <a href="/peripherals/webcam.html">Webcam</a>
+                                <a href="/peripherals/mousekb.html">Mouse & Keyboard</a>
+                                <a href="/peripherals/psu.html">Power Supply</a>
+                                <a href="/peripherals/casing.html">Casings</a>
+                                <a href="/peripherals/cooler.html">Coolers</a>
+                                <a href="/peripherals/processor.html">Processors</a>
+                                <a href="/peripherals/mobo.html">Motherboard</a>
+                                <a href="/peripherals/ram.html">Desktop RAM</a>
+                                <a href="/peripherals/vga.html">VGA Card</a>
+                                <a href="/peripherals/sound.html">Sound Card</a>
+                            </div>
+                        </div>
+                        <a href="/build-pc">Build PC</a>
+                    </div>
+                </div>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            <div class="navbar-right">
+                <span class="icon-btn">Search</span>
+                <a href="/login/index.html" class="icon-btn">Account</a>
+                <span class="icon-btn" id="cartToggle">Cart</span>
+            </div>
+        </div>
+            
+            <div id="checkoutForm">
+                <div class="content">
+                    <div class="left">
+                        <div class="section">
+                            <h2>Customer Information</h2>
+                            <form id="customerForm">
+                                <div class="form-group">
+                                    <label>Full Name *</label>
+                                    <input type="text" id="name" required placeholder="Enter your full name">
+                                </div>
+                                <div class="form-group">
+                                    <label>Email Address *</label>
+                                    <input type="email" id="email" required placeholder="Enter your email">
+                                </div>
+                                <div class="form-group">
+                                    <label>Phone Number *</label>
+                                    <input type="tel" id="phone" required placeholder="Enter your phone number">
+                                </div>
+                                <div class="form-group">
+                                    <label>City / Location *</label>
+                                    <input type="text" id="location" required placeholder="Enter your city or location">
+                                </div>
+                                <div class="form-group">
+                                    <label>Delivery Address *</label>
+                                    <textarea id="address" required placeholder="Enter your complete delivery address"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label>Order Notes (Optional)</label>
+                                    <textarea id="notes" placeholder="Any special instructions..."></textarea>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="buttons">
+                            <button class="btn btn-back" onclick="goBack()">Back to Cart</button>
+                            <button class="btn btn-submit" id="placeOrderBtn" onclick="placeOrder()">Place Order</button>
+                        </div>
+                    </div>
+                    <div class="right">
+                        <div class="section order-summary">
+                            <h2>Order Summary</h2>
+                            <div id="orderItems"></div>
+                            <div class="order-total">
+                                <div class="order-total-row">
+                                    <span>Subtotal</span>
+                                    <span id="subtotal">Rs. 0</span>
+                                </div>
+                                <div class="order-total-row">
+                                    <span>Delivery</span>
+                                    <span>Free</span>
+                                </div>
+                                <div class="order-total-row grand-total">
+                                    <span>Total</span>
+                                    <span id="total">Rs. 0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="success-message" id="successMessage">
+                <div class="success-icon">âœ“</div>
+                <h2>Order Placed Successfully!</h2>
+                <p>Thank you for your order. We will contact you shortly.</p>
+                <div class="order-id">Order ID: <span id="orderId"></span></div>
+                <p>A confirmation email has been sent to your email address.</p>
+                <a href="/index.html">Continue Shopping</a>
+            </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script src="/clear-forms.js"></script>
+    <script src="/cart.js"></script>
+    <script>
+        (function() { emailjs.init("aqyQLy9ekgqUBGNiM"); })();
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        function loadOrderItems() {
+            const container = document.getElementById('orderItems');
+            if (cart.length === 0) {
+                container.innerHTML = `<div class="empty-cart"><p>Your cart is empty</p><a href="/index.html">Go Shopping</a></div>`;
+                document.getElementById('placeOrderBtn').disabled = true;
+                return;
+            }
+            let itemsHTML = '';
+            cart.forEach(item => {
+                itemsHTML += `<div class="order-item"><img src="${item.image}" alt="${item.name}"><div class="order-item-details"><div class="order-item-name">${item.name.substring(0, 50)}...</div><div class="order-item-qty">Qty: ${item.quantity}</div><div class="order-item-price">Rs. ${(item.price * item.quantity).toLocaleString()}</div></div></div>`;
+            });
+            container.innerHTML = itemsHTML;
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            document.getElementById('subtotal').textContent = `Rs. ${total.toLocaleString()}`;
+            document.getElementById('total').textContent = `Rs. ${total.toLocaleString()}`;
+        }
+        function goBack() { window.location.href = '/index.html'; }
+        function validateForm() {
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const location = document.getElementById('location').value.trim();
+            const address = document.getElementById('address').value.trim();
+            if (!name || !email || !phone || !location || !address) { showNotification('Please fill in all required fields', 'error'); return false; }
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) { showNotification('Please enter a valid email address', 'error'); return false; }
+            return true;
+        }
+        function placeOrder() {
+            if (!validateForm()) return;
+            const btn = document.getElementById('placeOrderBtn');
+            btn.disabled = true; btn.textContent = 'Processing...';
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const location = document.getElementById('location').value.trim();
+            const address = document.getElementById('address').value.trim();
+            const notes = document.getElementById('notes').value.trim();
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const order = { id: 'ORD-' + Date.now(), date: new Date().toISOString(), items: [...cart], total, status: 'Pending', customer: { name, email, phone, location, address, notes } };
+            saveOrder(order); sendOrderEmail(order);
+            localStorage.removeItem('cart');
+            document.getElementById('checkoutForm').style.display = 'none';
+            document.getElementById('orderId').textContent = order.id;
+            document.getElementById('successMessage').classList.add('show');
+        }
+        function saveOrder(order) {
+            const orders = JSON.parse(localStorage.getItem('orders')) || [];
+            orders.unshift(order);
+            localStorage.setItem('orders', JSON.stringify(orders));
+        }
+        function sendOrderEmail(order) {
+            const templateParams = {
+                order_id: order.id, order_date: new Date(order.date).toLocaleString(),
+                customer_name: order.customer.name, customer_email: order.customer.email,
+                customer_phone: order.customer.phone, customer_location: order.customer.location,
+                customer_address: order.customer.address,
+                order_items: order.items.map(item => `${item.name} x${item.quantity} = Rs. ${(item.price * item.quantity).toLocaleString()}`).join('\n'),
+                order_total: `Rs. ${order.total.toLocaleString()}`, status: order.status
+            };
+            emailjs.send('service_cxazdfg', 'template_9qiuwyt', templateParams)
+                .then(r => console.log('Email sent!', r.status, r.text), e => console.log('Email failed:', e));
+        }
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `notification-toast ${type === 'success' ? 'success' : 'error'}`;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 3000);
+        }
+        loadOrderItems();
+    </script>
+    <script src="/dropdown-fix.js"></script>
+    <script src="../navbar.js"></script>
+    <script src="/theme-toggle.js"></script>
+  <script defer src="/ai-helper.js"></script>
+</body>
+</html>
+
+
+
