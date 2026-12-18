@@ -1,7 +1,7 @@
 ﻿/* Shared left-edge hover drawer for category filter sidebars. */
 body:has(.filter-sidebar) {
   box-sizing: border-box;
-  padding-left: 280px;
+  padding-left: 0;
 }
 
 .filter-sidebar {
