@@ -163,7 +163,8 @@
             <div class="category-hero">
                 <div class="category-hero-content">
                     <h1>Laptops</h1>
-                    <p>Explore our complete collection of laptops from top brands</p>
+                    <p>Explore laptops from top brands and compare the Sense.lk listings below.</p>
+                    <a class="sense-catalog-link" href="https://www.sense.lk/product-category/laptops" target="_blank" rel="noopener noreferrer">Browse Sense.lk laptop catalog ↗</a>
                 </div>
             </div>
 
@@ -642,7 +643,82 @@
         </div>
     </div>
 
+    <style>
+        .sense-catalog-link { display: inline-flex; margin-top: 14px; padding: 10px 16px; border: 1px solid var(--border-glow); border-radius: 999px; color: var(--text-primary); text-decoration: none; font-size: 13px; font-weight: 700; background: rgba(0, 240, 255, .08); }
+        .sense-catalog-link:hover { border-color: var(--neon-cyan); color: var(--neon-cyan); }
+        .sense-product-link { display: inline-block; margin-top: 10px; color: var(--neon-cyan); font-size: 12px; font-weight: 700; text-decoration: none; }
+        .sense-product-link:hover { text-decoration: underline; }
+    </style>
+    <script src="/laptops/sense-laptops.js"></script>
     <script>
+        (function renderSenseLaptopProducts() {
+            var products = window.senseLaptopProducts || [];
+            var row = document.querySelector('#page1 .products-row');
+            if (!row) return;
+
+            var brandSection = Array.from(document.querySelectorAll('.filter-section')).find(function(section) {
+                return section.querySelector('h3')?.textContent.trim() === 'Brand';
+            });
+            products.forEach(function(product) {
+                var card = document.createElement('div');
+                card.className = 'card sense-imported-card';
+                card.dataset.brand = product.brand;
+                card.dataset.price = String(product.price);
+
+                var imageContainer = document.createElement('div');
+                imageContainer.className = 'product-image-container';
+                var image = document.createElement('img');
+                image.className = 'product-image';
+                image.src = product.image;
+                image.alt = product.name;
+                image.loading = 'lazy';
+                image.onerror = function() { this.onerror = null; this.src = '/product-card-images/Lenovo%20v15.png'; };
+                imageContainer.appendChild(image);
+
+                var info = document.createElement('div');
+                info.className = 'product-info';
+                var name = document.createElement('h4');
+                name.className = 'product-name';
+                name.textContent = product.name;
+                var description = document.createElement('p');
+                description.className = 'product-description';
+                description.textContent = product.description;
+                var price = document.createElement('p');
+                price.className = 'price';
+                price.textContent = 'Rs. ' + Number(product.price).toLocaleString('en-LK') + '.00';
+                var stock = document.createElement('p');
+                stock.className = product.stock ? 'In-stock' : 'Out-of-stock';
+                stock.textContent = product.stock ? 'In Stock' : 'Check availability';
+                var cartButton = document.createElement('button');
+                cartButton.className = 'cart-btn';
+                cartButton.innerHTML = '<span>🛒</span><span>Add to Cart</span>';
+                var details = document.createElement('a');
+                details.className = 'sense-product-link';
+                details.href = product.url;
+                details.target = '_blank';
+                details.rel = 'noopener noreferrer';
+                details.textContent = 'Product details at Sense.lk ↗';
+                info.append(name, description, price, stock, cartButton, details);
+                card.append(imageContainer, info);
+                row.appendChild(card);
+
+                if (brandSection && !brandSection.querySelector('[data-filter="brand"][value="' + product.brand + '"]')) {
+                    var option = document.createElement('div');
+                    option.className = 'filter-option';
+                    var checkbox = document.createElement('input');
+                    checkbox.type = 'checkbox';
+                    checkbox.id = 'brand-' + product.brand;
+                    checkbox.dataset.filter = 'brand';
+                    checkbox.value = product.brand;
+                    var label = document.createElement('label');
+                    label.htmlFor = checkbox.id;
+                    label.textContent = product.brand.toUpperCase();
+                    option.append(checkbox, label);
+                    brandSection.appendChild(option);
+                }
+            });
+        })();
+
         var filterToggle = document.getElementById('filterToggle');
         var filterSidebar = document.getElementById('filterSidebar');
         var filterOverlay = document.getElementById('filterOverlay');

@@ -1,5 +1,79 @@
 // Dropdown Fix - Works Properly
 document.addEventListener('DOMContentLoaded', function() {
+    const peripheralGroups = [
+        {
+            label: 'Input & Capture',
+            links: [
+                ['Webcam', '/peripherals/webcam.html'],
+                ['Mouse & Keyboard', '/peripherals/mousekb.html']
+            ]
+        },
+        {
+            label: 'PC Components',
+            links: [
+                ['Power Supply', '/peripherals/psu.html'],
+                ['Casings', '/peripherals/casing.html'],
+                ['Coolers', '/peripherals/cooler.html'],
+                ['Processors', '/peripherals/processor.html'],
+                ['Motherboard', '/peripherals/mobo.html'],
+                ['Desktop RAM', '/peripherals/ram.html'],
+                ['VGA Card', '/peripherals/vga.html'],
+                ['Sound Card', '/peripherals/sound.html']
+            ]
+        }
+    ];
+
+    function makePeripheralMenu(container) {
+        if (!container || container.dataset.peripheralMenuReady === 'true') return;
+        container.replaceChildren();
+
+        const allLink = document.createElement('a');
+        allLink.href = '/peripherals/index.html';
+        allLink.textContent = 'All Peripherals';
+        container.appendChild(allLink);
+
+        peripheralGroups.forEach(function(group) {
+            const submenu = document.createElement('div');
+            submenu.className = 'dropdown peripheral-submenu-group';
+            const trigger = document.createElement('a');
+            trigger.href = '#';
+            trigger.setAttribute('aria-haspopup', 'true');
+            trigger.setAttribute('aria-expanded', 'false');
+            trigger.textContent = group.label;
+            const content = document.createElement('div');
+            content.className = 'dropdown-content';
+            group.links.forEach(function(linkData) {
+                const link = document.createElement('a');
+                link.href = linkData[1];
+                link.textContent = linkData[0];
+                content.appendChild(link);
+            });
+            submenu.append(trigger, content);
+            container.appendChild(submenu);
+        });
+
+        container.dataset.peripheralMenuReady = 'true';
+    }
+
+    document.querySelectorAll('.navbar .dropdown').forEach(function(dropdown) {
+        const label = dropdown.querySelector(':scope > a[href]');
+        const content = dropdown.querySelector(':scope > .dropdown-content');
+        if (label && content && /peripherals/i.test(label.getAttribute('href') || '')) {
+            makePeripheralMenu(content);
+        }
+    });
+
+    document.querySelectorAll('.navbar-left > a[href]').forEach(function(link) {
+        if (!/peripherals/i.test(link.getAttribute('href') || '') || link.closest('.dropdown')) return;
+        const dropdown = document.createElement('div');
+        dropdown.className = 'dropdown peripheral-nav-dropdown';
+        const content = document.createElement('div');
+        content.className = 'dropdown-content';
+        link.parentNode.insertBefore(dropdown, link);
+        dropdown.append(link, content);
+        makePeripheralMenu(content);
+    });
+
     const dropdowns = document.querySelectorAll('.dropdown');
     
     dropdowns.forEach(dropdown => {
@@ -91,6 +165,49 @@ document.addEventListener('DOMContentLoaded', function() {
                 });
                 subContent.addEventListener('mouseleave', hideSubDropdown);
             }
+        });
+    });
+
+    document.addEventListener('click', function(event) {
+        const trigger = event.target.closest('.dropdown > a[href="#"], .dropdown > button');
+        if (trigger) {
+            event.preventDefault();
+            const dropdown = trigger.closest('.dropdown');
+            const opening = !dropdown.classList.contains('is-open');
+            const siblings = dropdown.parentElement ? dropdown.parentElement.querySelectorAll(':scope > .dropdown.is-open') : [];
+            siblings.forEach(function(sibling) {
+                sibling.classList.remove('is-open');
+                sibling.querySelector(':scope > a, :scope > button')?.setAttribute('aria-expanded', 'false');
+            });
+            dropdown.classList.toggle('is-open', opening);
+            trigger.setAttribute('aria-expanded', String(opening));
+            return;
+        }
+
+        const navLink = event.target.closest('.peripheral-nav-dropdown > a, .dropdown .dropdown > a[href*="peripherals"]');
+        if (navLink && window.matchMedia('(hover: none)').matches) {
+            const dropdown = navLink.parentElement;
+            if (!dropdown.classList.contains('is-open')) {
+                event.preventDefault();
+                dropdown.classList.add('is-open');
+                navLink.setAttribute('aria-expanded', 'true');
+            }
+            return;
+        }
+
+        if (!event.target.closest('.dropdown')) {
+            document.querySelectorAll('.navbar .dropdown.is-open').forEach(function(dropdown) {
+                dropdown.classList.remove('is-open');
+                dropdown.querySelector(':scope > a, :scope > button')?.setAttribute('aria-expanded', 'false');
+            });
+        }
+    });
+
+    document.addEventListener('keydown', function(event) {
+        if (event.key !== 'Escape') return;
+        document.querySelectorAll('.navbar .dropdown.is-open').forEach(function(dropdown) {
+            dropdown.classList.remove('is-open');
+            dropdown.querySelector(':scope > a, :scope > button')?.setAttribute('aria-expanded', 'false');
         });
     });
 });
