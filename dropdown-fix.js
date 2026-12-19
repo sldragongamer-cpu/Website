@@ -85,6 +85,53 @@ document.addEventListener('DOMContentLoaded', function() {
         makePeripheralMenu(content);
     });
 
+    document.querySelectorAll('.navbar-left').forEach(function(nav) {
+        function isAllPeripheralsLink(link) {
+            const href = (link.getAttribute('href') || '').replace(/\/index\.html$/i, '').replace(/\/+$/, '');
+            return /(?:^|\/)peripherals$/i.test(href) && /^\s*peripherals\b/i.test(link.textContent || '');
+        }
+
+        const links = Array.from(nav.querySelectorAll('a[href]')).filter(isAllPeripheralsLink);
+        if (!links.length) return;
+
+        let link = links.find(function(item) {
+            const dropdown = item.closest('.dropdown');
+            return dropdown && dropdown.parentElement === nav;
+        }) || links[0];
+        let dropdown = link.closest('.dropdown');
+
+        if (!dropdown || dropdown.parentElement !== nav) {
+            link.remove();
+            if (dropdown) dropdown.remove();
+            dropdown = document.createElement('div');
+            dropdown.className = 'dropdown peripheral-nav-dropdown';
+            const content = document.createElement('div');
+            content.className = 'dropdown-content';
+            dropdown.append(link, content);
+            const contact = Array.from(nav.children).find(function(child) {
+                return child.matches('a[href*="#contact"]') || /contact/i.test(child.textContent || '');
+            });
+            nav.insertBefore(dropdown, contact || null);
+        }
+
+        dropdown.classList.add('peripheral-nav-dropdown');
+        link.href = '/peripherals/index.html';
+        link.textContent = 'PERIPHERALS';
+        link.classList.add('nav-link');
+        link.removeAttribute('style');
+        const content = dropdown.querySelector(':scope > .dropdown-content') || document.createElement('div');
+        content.classList.add('dropdown-content');
+        if (!content.parentElement) dropdown.appendChild(content);
+        makePeripheralMenu(content);
+
+        links.forEach(function(extra) {
+            if (extra === link) return;
+            const extraDropdown = extra.closest('.dropdown');
+            if (extraDropdown && extraDropdown !== dropdown) extraDropdown.remove();
+            else extra.remove();
+        });
+    });
+
     const dropdowns = document.querySelectorAll('.dropdown');
     
     dropdowns.forEach(dropdown => {
