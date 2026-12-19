@@ -119,31 +119,7 @@ window.sensePeripheralProducts = [
     entries.forEach(function (item) { appendCard(row, item); });
   });
 
-  if (!onIndex) {
-    var category = window.sensePeripheralCategories[file];
-    var hero = document.querySelector('.category-hero-content');
-    if (category && hero) {
-      var link = document.createElement('a');
-      link.className = 'sense-catalog-link';
-      link.href = category.url;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.textContent = 'Browse all ' + category.label + ' on Sense.lk ↗';
-      hero.appendChild(link);
-    }
-  }
-
   if (onIndex && categoryLinks) {
-    var hero = document.querySelector('.category-hero-content');
-    if (hero) {
-      var allCatalog = document.createElement('a');
-      allCatalog.className = 'sense-catalog-link';
-      allCatalog.href = 'https://www.sense.lk/product-category/computer-peripherals';
-      allCatalog.target = '_blank';
-      allCatalog.rel = 'noopener noreferrer';
-      allCatalog.textContent = 'Browse Sense.lk computer peripherals ↗';
-      hero.appendChild(allCatalog);
-    }
     var catalogNote = document.createElement('p');
     catalogNote.className = 'sense-catalog-note';
     catalogNote.textContent = 'New Sense.lk products have been added to their matching categories below. Product prices and availability can change; each card links to the live Sense listing.';
