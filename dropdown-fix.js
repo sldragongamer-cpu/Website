@@ -55,6 +55,17 @@ document.addEventListener('DOMContentLoaded', function() {
         container.dataset.peripheralMenuReady = 'true';
     }
 
+    document.querySelectorAll('.navbar .dropdown-content > a[href]').forEach(function(link) {
+        if (!/peripherals/i.test(link.getAttribute('href') || '') || !/peripherals/i.test(link.textContent || '')) return;
+        const dropdown = document.createElement('div');
+        dropdown.className = 'dropdown peripheral-submenu-dropdown';
+        const content = document.createElement('div');
+        content.className = 'dropdown-content';
+        link.parentNode.insertBefore(dropdown, link);
+        dropdown.append(link, content);
+        makePeripheralMenu(content);
+    });
+
     document.querySelectorAll('.navbar .dropdown').forEach(function(dropdown) {
         const label = dropdown.querySelector(':scope > a[href]');
         const content = dropdown.querySelector(':scope > .dropdown-content');
