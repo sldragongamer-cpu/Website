@@ -119,10 +119,4 @@ window.sensePeripheralProducts = [
     entries.forEach(function (item) { appendCard(row, item); });
   });
 
-  if (onIndex && categoryLinks) {
-    var catalogNote = document.createElement('p');
-    catalogNote.className = 'sense-catalog-note';
-    catalogNote.textContent = 'New Sense.lk products have been added to their matching categories below. Product prices and availability can change; each card links to the live Sense listing.';
-    categoryLinks.insertAdjacentElement('afterend', catalogNote);
-  }
 })();

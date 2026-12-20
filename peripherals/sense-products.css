@@ -1,12 +1,10 @@
 .sense-product-link { display: inline-block; margin: 2px 0 10px; color: var(--neon-cyan, #087ab8); font-size: 12px; font-weight: 700; text-decoration: none; }
 .sense-product-link:hover { text-decoration: underline; }
-.sense-catalog-note { width: min(1400px, calc(100% - 48px)); margin: -20px auto 30px; color: var(--text-secondary); font-size: 14px; line-height: 1.6; }
 .sense-peripheral-card .product-info { min-width: 0; }
 .sense-peripheral-card .product-image-container { min-height: 210px; }
 .peripheral-submenu-group > a::after { content: '›'; margin-left: auto; font-size: 20px; line-height: 1; }
 .peripheral-submenu-group .dropdown-content { max-height: min(70vh, 560px); overflow-y: auto; }
 @media (max-width: 860px) {
-    .sense-catalog-note { width: calc(100% - 32px); margin: -12px auto 24px; }
     .dropdown-content .dropdown-content { position: static !important; transform: none !important; min-width: 0; margin: 4px 0 4px 10px; box-shadow: none; }
     .dropdown-content .dropdown:not(.is-open) > .dropdown-content { display: none; }
     .dropdown-content .dropdown.is-open > .dropdown-content { display: block; opacity: 1; visibility: visible; pointer-events: auto; }
