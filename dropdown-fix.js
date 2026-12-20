@@ -86,48 +86,82 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     document.querySelectorAll('.navbar-left').forEach(function(nav) {
-        function isAllPeripheralsLink(link) {
+        function isPeripheralRootLink(link) {
             const href = (link.getAttribute('href') || '').replace(/\/index\.html$/i, '').replace(/\/+$/, '');
             return /(?:^|\/)peripherals$/i.test(href) && /^\s*peripherals\b/i.test(link.textContent || '');
         }
 
-        const links = Array.from(nav.querySelectorAll('a[href]')).filter(isAllPeripheralsLink);
+        const links = Array.from(nav.querySelectorAll('a[href]')).filter(isPeripheralRootLink);
         if (!links.length) return;
 
-        let link = links.find(function(item) {
-            const dropdown = item.closest('.dropdown');
-            return dropdown && dropdown.parentElement === nav;
-        }) || links[0];
-        let dropdown = link.closest('.dropdown');
-
-        if (!dropdown || dropdown.parentElement !== nav) {
-            link.remove();
-            if (dropdown) dropdown.remove();
-            dropdown = document.createElement('div');
-            dropdown.className = 'dropdown peripheral-nav-dropdown';
-            const content = document.createElement('div');
-            content.className = 'dropdown-content';
-            dropdown.append(link, content);
-            const contact = Array.from(nav.children).find(function(child) {
-                return child.matches('a[href*="#contact"]') || /contact/i.test(child.textContent || '');
-            });
-            nav.insertBefore(dropdown, contact || null);
+        const link = links[0];
+        let peripheralDropdown = link.closest('.dropdown');
+        if (!peripheralDropdown) {
+            peripheralDropdown = document.createElement('div');
+            peripheralDropdown.className = 'dropdown peripheral-submenu-dropdown';
+            const peripheralMenu = document.createElement('div');
+            peripheralMenu.className = 'dropdown-content';
+            peripheralDropdown.append(link, peripheralMenu);
         }
-
-        dropdown.classList.add('peripheral-nav-dropdown');
         link.href = '/peripherals/index.html';
-        link.textContent = 'PERIPHERALS';
+        link.textContent = 'Peripherals';
         link.classList.add('nav-link');
         link.removeAttribute('style');
-        const content = dropdown.querySelector(':scope > .dropdown-content') || document.createElement('div');
-        content.classList.add('dropdown-content');
-        if (!content.parentElement) dropdown.appendChild(content);
-        makePeripheralMenu(content);
+        let peripheralMenu = peripheralDropdown.querySelector(':scope > .dropdown-content');
+        if (!peripheralMenu) {
+            peripheralMenu = document.createElement('div');
+            peripheralMenu.className = 'dropdown-content';
+            peripheralDropdown.appendChild(peripheralMenu);
+        }
+        makePeripheralMenu(peripheralMenu);
 
-        links.forEach(function(extra) {
-            if (extra === link) return;
+        let categoryDropdown = Array.from(nav.querySelectorAll(':scope > .dropdown')).find(function(dropdown) {
+            const trigger = dropdown.querySelector(':scope > button, :scope > a');
+            return trigger && /categories/i.test(trigger.textContent || '');
+        });
+        if (!categoryDropdown) {
+            categoryDropdown = document.createElement('div');
+            categoryDropdown.className = 'dropdown';
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'nav-link';
+            button.textContent = 'Categories';
+            const categoryContent = document.createElement('div');
+            categoryContent.className = 'dropdown-content';
+            categoryDropdown.append(button, categoryContent);
+            const home = Array.from(nav.children).find(function(child) {
+                return child.matches('a[href]') && /home|index\.html/i.test(child.getAttribute('href') || '');
+            });
+            nav.insertBefore(categoryDropdown, home ? home.nextSibling : nav.firstChild);
+        }
+
+        const categoryContent = categoryDropdown.querySelector(':scope > .dropdown-content');
+        if (!categoryContent) return;
+        const categoryButton = categoryDropdown.querySelector(':scope > button, :scope > a');
+        if (categoryButton) categoryButton.textContent = 'Categories';
+
+        peripheralDropdown.remove();
+        categoryContent.replaceChildren();
+        [
+            ['Laptops', '/laptops/index.html'],
+            ['PC & Components', '/pc/index.html'],
+            ['Gaming', '/gaming/index.html'],
+            ['Monitors', '/monitor/index.html']
+        ].forEach(function(item) {
+            const categoryLink = document.createElement('a');
+            categoryLink.href = item[1];
+            categoryLink.textContent = item[0];
+            categoryContent.appendChild(categoryLink);
+        });
+        categoryContent.appendChild(peripheralDropdown);
+        const buildLink = document.createElement('a');
+        buildLink.href = '/build-pc/index.html';
+        buildLink.textContent = 'Build a PC';
+        categoryContent.appendChild(buildLink);
+
+        links.slice(1).forEach(function(extra) {
             const extraDropdown = extra.closest('.dropdown');
-            if (extraDropdown && extraDropdown !== dropdown) extraDropdown.remove();
+            if (extraDropdown && extraDropdown !== peripheralDropdown) extraDropdown.remove();
             else extra.remove();
         });
     });
