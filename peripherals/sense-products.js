@@ -69,7 +69,10 @@ window.sensePeripheralProducts = [
     image.className = 'product-image';
     image.alt = item.name;
     image.loading = 'lazy';
-    image.src = '/peripherals/assets/' + item.cat + '.svg';
+    var mouseKeyboardIndex = products.filter(function (product) { return product.cat === 'mousekb'; }).indexOf(item);
+    image.src = item.cat === 'mousekb'
+      ? '/peripherals/assets/mousekb-item-' + String((mouseKeyboardIndex % 12) + 1).padStart(2, '0') + '.svg'
+      : '/peripherals/assets/' + item.cat + '.svg';
 
     imageWrap.appendChild(image);
 
@@ -114,4 +117,5 @@ window.sensePeripheralProducts = [
   });
 
 })();
+
 
