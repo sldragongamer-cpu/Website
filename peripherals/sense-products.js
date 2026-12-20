@@ -1,4 +1,4 @@
-/* Sense.lk catalog snapshot for peripherals. Verify live price and stock on each linked product page. */
+﻿/* Sense.lk catalog snapshot for peripherals. Verify live price and stock on each linked product page. */
 window.sensePeripheralCategories = {
   webcam: { label: 'Webcams', url: 'https://www.sense.lk/product-category/web-cam' },
   mousekb: { label: 'Mouse & Keyboard', url: 'https://www.sense.lk/product-category/mouse-and-keyboard' },
@@ -13,7 +13,7 @@ window.sensePeripheralCategories = {
 };
 
 window.sensePeripheralProducts = [
-  {cat:'webcam',brand:'rapoo',name:'RAPOO C200 720P WEBCAM (1Y)',price:6900,stock:false,code:'WEBRAP0001',description:'720p USB webcam with wide-angle lens, built-in microphone and 360° horizontal rotation.',url:'https://www.sense.lk/product/rapoo-c200-720p-webcam-1y'},
+  {cat:'webcam',brand:'rapoo',name:'RAPOO C200 720P WEBCAM (1Y)',price:6900,stock:false,code:'WEBRAP0001',description:'720p USB webcam with wide-angle lens, built-in microphone and 360Â° horizontal rotation.',url:'https://www.sense.lk/product/rapoo-c200-720p-webcam-1y'},
   {cat:'mousekb',brand:'hp',name:'MOUSE - HP/DELL WIRELESS OPTICAL',price:650,stock:true,code:'MOUHPX0004',description:'Compact wireless optical mouse with USB receiver for everyday use.',url:'https://www.sense.lk/product/mouse-hp-dell-wireless-optical'},
   {cat:'mousekb',brand:'dell',name:'MOUSE - DELL OPTICAL MS116-BK USB (1Y)',price:2000,stock:true,code:'MOUA4T0003',description:'Wired USB mouse with 1000 DPI optical tracking and a 1.8 m cable.',url:'https://www.sense.lk/product/mouse-dell-optical-ms116-bk-usb-1y'},
   {cat:'mousekb',brand:'rapoo',name:'RAPOO N100C TYPE-C WIRED MOUSE (3Y)',price:1155,stock:true,code:'MOUABL0001',description:'USB-C wired mouse with a 1600 DPI sensor and ambidextrous design.',url:'https://www.sense.lk/product/rapoo-n100c-type-c-wired-mouse-3y'},
@@ -69,14 +69,8 @@ window.sensePeripheralProducts = [
     image.className = 'product-image';
     image.alt = item.name;
     image.loading = 'lazy';
-    image.src = 'https://www.sense.lk/images/uploads/product/' + item.code + '-1.jpg';
-    image.onerror = function () {
-      this.onerror = null;
-      var existing = document.querySelector('.product-page .card[data-cat="' + item.cat + '"] .product-image');
-      if (!existing) existing = document.querySelector('.products-row:not(#peripheralCategoryLinks) .card .product-image');
-      if (existing) this.src = existing.src;
-      else imageWrap.style.display = 'none';
-    };
+    image.src = '/peripherals/assets/' + item.cat + '.svg';
+
     imageWrap.appendChild(image);
 
     var info = document.createElement('div');
@@ -98,11 +92,11 @@ window.sensePeripheralProducts = [
     source.href = item.url;
     source.target = '_blank';
     source.rel = 'noopener noreferrer';
-    source.textContent = 'Product details at Sense.lk ↗';
+    source.textContent = 'Product details at Sense.lk â†—';
     var cart = document.createElement('button');
     cart.type = 'button';
     cart.className = 'cart-btn';
-    cart.innerHTML = '<span>🛒</span><span>Add to Cart</span>';
+    cart.innerHTML = '<span>ðŸ›’</span><span>Add to Cart</span>';
     info.append(heading, description, price, stock, source, cart);
     card.append(imageWrap, info);
     row.appendChild(card);
@@ -120,3 +114,4 @@ window.sensePeripheralProducts = [
   });
 
 })();
+
